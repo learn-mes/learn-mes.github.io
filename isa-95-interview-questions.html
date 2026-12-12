@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>ISA-95 Interview Questions and Answers | MES Architect</title>
+<meta name="description" content="12 ISA-95 (IEC 62264) interview questions with clear answers: the five levels, the Part 3 activity model, the equipment hierarchy, resources, segments, Level 3-4 information flows and B2MML.">
+<link rel="canonical" href="https://learn-mes.github.io/isa-95-interview-questions.html">
+<meta name="theme-color" content="#060b14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MES Architect">
+<meta property="og:title" content="ISA-95 Interview Questions and Answers">
+<meta property="og:description" content="12 ISA-95 interview questions with clear answers: levels, activity model, equipment hierarchy, information flows and B2MML.">
+<meta property="og:url" content="https://learn-mes.github.io/isa-95-interview-questions.html">
+<meta property="og:image" content="https://learn-mes.github.io/icons/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="MES Architect: MES and ISA-95 interview prep">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/legal.css">
+<link rel="stylesheet" href="assets/questions.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← MES Architect home</a>
+  <h1>ISA-95 Interview Questions and Answers</h1>
+  <p class="meta">12 questions · updated 11 December 2026</p>
+  <p class="lead">ISA-95 (published internationally as IEC 62264) is the shared language of MES
+  projects. Interviewers use it to check whether you understand how a plant's systems fit
+  together, not just one vendor's screens.</p>
+  <p class="lead-cta">Want to practise answering out loud? <a href="index.html">Module 1 of MES Architect is free</a>, with no signup.</p>
+
+  <nav class="toc" aria-label="Questions on this page">
+    <ol>
+      <li><a href="#what">What is ISA-95?</a></li>
+      <li><a href="#parts">Which parts matter most?</a></li>
+      <li><a href="#levels">The five levels</a></li>
+      <li><a href="#categories">Four areas of operations management</a></li>
+      <li><a href="#activities">The eight activities</a></li>
+      <li><a href="#hierarchy">The equipment hierarchy</a></li>
+      <li><a href="#resources">Resource types</a></li>
+      <li><a href="#segments">Process segments vs product segments</a></li>
+      <li><a href="#flows">Information between Level 4 and Level 3</a></li>
+      <li><a href="#b2mml">What is B2MML?</a></li>
+      <li><a href="#compliant">Can a product be "ISA-95 compliant"?</a></li>
+      <li><a href="#project">Using ISA-95 in a real project</a></li>
+    </ol>
+  </nav>
+
+  <section class="q" id="what">
+    <h3>1. What is ISA-95?</h3>
+    <p>An international standard for integrating enterprise systems (ERP) with manufacturing
+    operations and control systems. It defines models and terms: the levels of a manufacturing
+    enterprise, the activities of manufacturing operations management (MOM, where MES sits),
+    and the information exchanged between business and manufacturing.</p>
+    <p>It describes <em>what</em> is exchanged and <em>who</em> is responsible, not how to build
+    the software.</p>
+  </section>
+
+  <section class="q" id="parts">
+    <h3>2. Which parts of ISA-95 come up most in interviews?</h3>
+    <ul>
+      <li><strong>Part 1:</strong> models and terminology (levels, hierarchy, information categories)</li>
+      <li><strong>Part 2:</strong> object models and attributes for the Level 3–4 interface</li>
+      <li><strong>Part 3:</strong> activity models of manufacturing operations management</li>
+      <li><strong>Part 4:</strong> object models for integration inside Level 3</li>
+      <li><strong>Part 5:</strong> business-to-manufacturing transactions (the message verbs)</li>
+    </ul>
+    <p>Parts 1 and 3 are the ones you should be able to draw on a whiteboard.</p>
+  </section>
+
+  <section class="q" id="levels">
+    <h3>3. What are the levels of the ISA-95 model?</h3>
+    <ul>
+      <li><strong>Level 4:</strong> business planning and logistics (ERP). Time frame: months, weeks, days.</li>
+      <li><strong>Level 3:</strong> manufacturing operations management (MES, LIMS, WMS on the shop
+        floor, CMMS). Time frame: days, shifts, hours, minutes, seconds.</li>
+      <li><strong>Level 2:</strong> monitoring and supervisory control (SCADA, HMI, DCS operator stations).</li>
+      <li><strong>Level 1:</strong> sensing and manipulating the process (sensors, actuators, basic control).</li>
+      <li><strong>Level 0:</strong> the physical production process itself.</li>
+    </ul>
+    <p class="tip"><strong>What they listen for:</strong> the different time frames. That's the
+    real reason Level 3 and Level 4 are separate systems.</p>
+  </section>
+
+  <section class="q" id="categories">
+    <h3>4. What are the four areas of manufacturing operations management?</h3>
+    <p>Production operations, quality operations, maintenance operations and inventory
+    operations. Many people think MES means production only; in ISA-95, quality, maintenance
+    and inventory on the shop floor are equal parts of Level 3.</p>
+  </section>
+
+  <section class="q" id="activities">
+    <h3>5. What are the eight activities in the Part 3 activity model?</h3>
+    <ol>
+      <li>Definition management (product definitions, recipes, routings)</li>
+      <li>Resource management (personnel, equipment, material availability)</li>
+      <li>Detailed scheduling</li>
+      <li>Dispatching</li>
+      <li>Execution management</li>
+      <li>Data collection</li>
+      <li>Tracking</li>
+      <li>Performance analysis</li>
+    </ol>
+    <p>The same eight repeat in each of the four areas: for example, quality has its own
+    scheduling, dispatching and data collection for tests.</p>
+  </section>
+
+  <section class="q" id="hierarchy">
+    <h3>6. Describe the ISA-95 equipment hierarchy.</h3>
+    <p>Enterprise → Site → Area → Work center → Work unit.</p>
+    <p>"Work center" and "work unit" are categories: work centers include process cells,
+    production units, production lines and storage zones; work units include units, work cells
+    and storage units. The hierarchy decides where orders are dispatched, where material is
+    tracked and at what level KPIs such as OEE are reported.</p>
+  </section>
+
+  <section class="q" id="resources">
+    <h3>7. What resource types does ISA-95 model?</h3>
+    <p>Personnel, equipment and material, plus physical assets in newer editions (to tell the
+    role a piece of equipment plays apart from the specific physical asset, which matters for
+    maintenance). Each has classes, properties and capability tests, for example which
+    operators are qualified for a step.</p>
+  </section>
+
+  <section class="q" id="segments">
+    <h3>8. What is the difference between a process segment and a product segment?</h3>
+    <p>A <strong>process segment</strong> is a step the plant can perform, described by the
+    resources it needs, independent of any product (for example "mixing in a 2,000 L vessel").
+    A <strong>product segment</strong> belongs to a product definition and says what that step
+    needs when making one specific product: which materials, quantities and parameters.</p>
+  </section>
+
+  <section class="q" id="flows">
+    <h3>9. What information flows between Level 4 and Level 3?</h3>
+    <ul>
+      <li><strong>Product definition:</strong> how to make a product (down)</li>
+      <li><strong>Production capability:</strong> what the plant can make and what is available (up)</li>
+      <li><strong>Production schedule:</strong> what to make, and when (down)</li>
+      <li><strong>Production performance:</strong> what was actually made and used (up)</li>
+    </ul>
+    <p>In SAP terms, that's roughly master data and orders down, and confirmations, goods
+    movements and inspection results up.</p>
+  </section>
+
+  <section class="q" id="b2mml">
+    <h3>10. What is B2MML?</h3>
+    <p>Business To Manufacturing Markup Language: a set of XML schemas that implement the
+    ISA-95 object models, such as production schedules, production performance and material
+    definitions. It gives ERP and MES a vendor-neutral message format, so an interface isn't
+    designed from scratch each time.</p>
+  </section>
+
+  <section class="q" id="compliant">
+    <h3>11. A vendor says their MES is "ISA-95 compliant". What does that mean?</h3>
+    <p>Usually that its data model and terms follow ISA-95, which is useful but not a
+    certification you can rely on. Ask what it means in practice: does the equipment model
+    follow the hierarchy, do interfaces use B2MML or the ISA-95 objects, and which Part 3
+    activities does the product actually cover?</p>
+  </section>
+
+  <section class="q" id="project">
+    <h3>12. How have you used ISA-95 in a real project?</h3>
+    <p>Good examples: using the Part 3 activity model in scoping workshops to agree which
+    system does what; building the plant's equipment hierarchy as master data before
+    configuring screens; and defining the ERP interface with the four information categories.
+    Pick one and describe it with a real decision it helped you make.</p>
+  </section>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Go from definitions to architecture</h2>
+    <p>MES Architect explains ISA-95 and ISA-88 the way architects use them, with diagrams,
+    mind maps, flashcards, mock interviews and an AI coach that interviews you back.
+    Module 1 is free with no signup.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="index.html">Start Module 1 free</a>
+      <a class="btn btn-ghost" href="buy.html">See all 16 modules</a>
+    </div>
+  </aside>
+
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More interview questions</h2>
+    <ul>
+      <li><a href="mes-interview-questions.html">MES interview questions<span>Integration, OEE, genealogy, EBR, scenarios</span></a></li>
+      <li><a href="isa-88-interview-questions.html">ISA-88 interview questions<span>Batch models, recipes, phases, states</span></a></li>
+    </ul>
+  </section>
+
+  <nav class="legal-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="buy.html">Pricing</a><a href="mes-interview-questions.html">MES questions</a><a href="isa-95-interview-questions.html" aria-current="page">ISA-95 questions</a><a href="isa-88-interview-questions.html">ISA-88 questions</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
+  </nav>
+</main>
+</body>
+</html>

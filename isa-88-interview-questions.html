@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>ISA-88 Interview Questions and Answers (Batch Control) | MES Architect</title>
+<meta name="description" content="11 ISA-88 (IEC 61512) batch control interview questions with clear answers: physical, procedural and process models, recipe types, phases, batch states, PackML and where MES meets the batch system.">
+<link rel="canonical" href="https://learn-mes.github.io/isa-88-interview-questions.html">
+<meta name="theme-color" content="#060b14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MES Architect">
+<meta property="og:title" content="ISA-88 Interview Questions and Answers">
+<meta property="og:description" content="11 ISA-88 batch control interview questions with clear answers: models, recipes, phases, states and the MES boundary.">
+<meta property="og:url" content="https://learn-mes.github.io/isa-88-interview-questions.html">
+<meta property="og:image" content="https://learn-mes.github.io/icons/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="MES Architect: MES and ISA-95 interview prep">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/legal.css">
+<link rel="stylesheet" href="assets/questions.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← MES Architect home</a>
+  <h1>ISA-88 Interview Questions and Answers</h1>
+  <p class="meta">11 questions · updated 11 December 2026</p>
+  <p class="lead">ISA-88 (IEC 61512) is the batch control standard used across pharma, food,
+  beverage and specialty chemicals. Expect these questions for any MES or automation role in
+  a batch plant.</p>
+  <p class="lead-cta">Want to practise answering out loud? <a href="index.html">Module 1 of MES Architect is free</a>, with no signup.</p>
+
+  <nav class="toc" aria-label="Questions on this page">
+    <ol>
+      <li><a href="#what">What is ISA-88?</a></li>
+      <li><a href="#physical">The physical model</a></li>
+      <li><a href="#procedural">The procedural control model</a></li>
+      <li><a href="#process">The process model</a></li>
+      <li><a href="#link">How the three models connect</a></li>
+      <li><a href="#recipes">The four recipe types</a></li>
+      <li><a href="#contents">What a recipe contains</a></li>
+      <li><a href="#separation">Why separate recipe from equipment control?</a></li>
+      <li><a href="#states">Batch states and modes</a></li>
+      <li><a href="#mes">Where MES ends and the batch system begins</a></li>
+      <li><a href="#packml">ISA-88 outside batch: PackML</a></li>
+    </ol>
+  </nav>
+
+  <section class="q" id="what">
+    <h3>1. What is ISA-88?</h3>
+    <p>A standard for batch control. It gives models and terminology for the equipment, the
+    procedures that run on it and the recipes that describe a product, so that recipes can be
+    changed without reprogramming the equipment, and so that engineers, operators and vendors
+    use the same words.</p>
+  </section>
+
+  <section class="q" id="physical">
+    <h3>2. Describe the ISA-88 physical model.</h3>
+    <p>Enterprise → Site → Area → Process cell → Unit → Equipment module → Control module.</p>
+    <p>A <strong>unit</strong> is where a batch is processed at one time (a reactor or a mixer,
+    for example). <strong>Equipment modules</strong> perform minor processing activities such as
+    dosing or heating. <strong>Control modules</strong> are individual devices like a valve, a
+    pump or a transmitter. The top three levels are shared with the ISA-95 hierarchy.</p>
+  </section>
+
+  <section class="q" id="procedural">
+    <h3>3. What is the procedural control model?</h3>
+    <p>Procedure → Unit procedure → Operation → Phase.</p>
+    <p>A procedure makes a whole batch; a unit procedure is the part done in one unit; an
+    operation is a major step such as "charge" or "react"; a <strong>phase</strong> is the
+    smallest element, such as "add water" or "heat to temperature". Phases are where the
+    recipe meets the equipment, and the main unit of reuse.</p>
+  </section>
+
+  <section class="q" id="process">
+    <h3>4. What is the process model?</h3>
+    <p>Process → Process stage → Process operation → Process action. It describes the chemistry
+    or transformation itself, independent of equipment. It is mostly used in general and site
+    recipes.</p>
+  </section>
+
+  <section class="q" id="link">
+    <h3>5. How do the physical, procedural and process models relate?</h3>
+    <p>Procedural elements, running on physical equipment, carry out the process. In practice:
+    a recipe's procedure calls phases, and each phase runs phase logic in the controller on an
+    equipment module or unit. That mapping is equipment control, and it lets the same phase
+    serve many products.</p>
+  </section>
+
+  <section class="q" id="recipes">
+    <h3>6. What are the four ISA-88 recipe types?</h3>
+    <ul>
+      <li><strong>General recipe:</strong> what the product needs, independent of any plant.</li>
+      <li><strong>Site recipe:</strong> adapted to one site's materials and local rules.</li>
+      <li><strong>Master recipe:</strong> for one process cell and its equipment.</li>
+      <li><strong>Control recipe:</strong> a copy of the master recipe for one batch, with that
+        batch's actual quantities, equipment and results.</li>
+    </ul>
+    <p class="tip"><strong>Follow-up:</strong> "If the master recipe changes, what happens to
+    batches already running?" They keep their control recipe; that's why it is a copy.</p>
+  </section>
+
+  <section class="q" id="contents">
+    <h3>7. What does a recipe contain?</h3>
+    <p>Five parts: a header (product, version, status), the formula (inputs, outputs and process
+    parameters), equipment requirements, the procedure, and other information (safety and
+    regulatory notes, for example).</p>
+  </section>
+
+  <section class="q" id="separation">
+    <h3>8. Why separate recipe procedures from equipment control?</h3>
+    <p>So a new product or a changed recipe doesn't require changing PLC or DCS code. Equipment
+    phases are written, tested and validated once; recipes combine them with new parameters.
+    In regulated plants, that means far less revalidation for each recipe change.</p>
+  </section>
+
+  <section class="q" id="states">
+    <h3>9. What states and modes does ISA-88 describe?</h3>
+    <p>The example state model in ISA-88 Part 1 includes idle, running, complete, pausing,
+    paused, holding, held, restarting, stopping, stopped, aborting and aborted, with commands such
+    as start, hold, restart, stop and abort to move between them. Modes are automatic,
+    semi-automatic and manual.</p>
+    <p class="tip"><strong>What they listen for:</strong> the difference between <em>hold</em>
+    (a controlled pause that can be restarted safely) and <em>abort</em> (an emergency end).</p>
+  </section>
+
+  <section class="q" id="mes">
+    <h3>10. Where does MES end and the batch system begin?</h3>
+    <p>The batch manager runs control recipes on equipment phases, close to the process. MES
+    manages the order and everything around it: material dispensing and weighing, manual steps,
+    the electronic batch record, quality checks, genealogy and the link to ERP. A typical
+    interface: MES starts a batch with its parameters and receives batch events, values and
+    results back for the batch record.</p>
+  </section>
+
+  <section class="q" id="packml">
+    <h3>11. Is ISA-88 used outside batch processes?</h3>
+    <p>Yes. PackML (ISA-TR88.00.02), widely used in packaging and discrete machines, takes the
+    ISA-88 ideas of a standard state model and modes so that machines from different vendors
+    behave and report in the same way. It also makes OEE data collection much easier.</p>
+  </section>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Practise batch and MES interviews</h2>
+    <p>MES Architect covers ISA-88, ISA-95, pharma MES and integration in 16 modules, with
+    mock interviews and an AI coach that interviews you back. Module 1 is free with no signup.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="index.html">Start Module 1 free</a>
+      <a class="btn btn-ghost" href="buy.html">See all 16 modules</a>
+    </div>
+  </aside>
+
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More interview questions</h2>
+    <ul>
+      <li><a href="mes-interview-questions.html">MES interview questions<span>Integration, OEE, genealogy, EBR, scenarios</span></a></li>
+      <li><a href="isa-95-interview-questions.html">ISA-95 interview questions<span>Levels, activity model, equipment hierarchy, B2MML</span></a></li>
+    </ul>
+  </section>
+
+  <nav class="legal-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="buy.html">Pricing</a><a href="mes-interview-questions.html">MES questions</a><a href="isa-95-interview-questions.html">ISA-95 questions</a><a href="isa-88-interview-questions.html" aria-current="page">ISA-88 questions</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
+  </nav>
+</main>
+</body>
+</html>

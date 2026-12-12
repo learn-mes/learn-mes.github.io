@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>MES Interview Questions and Answers (2026) | MES Architect</title>
+<meta name="description" content="21 MES interview questions with clear answers: ISA-95 levels, SAP-MES integration, OEE, genealogy, EBR, 21 CFR Part 11, MES downtime and multi-plant rollouts. Written by an MES practitioner.">
+<link rel="canonical" href="https://learn-mes.github.io/mes-interview-questions.html">
+<meta name="theme-color" content="#060b14">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MES Architect">
+<meta property="og:title" content="MES Interview Questions and Answers">
+<meta property="og:description" content="21 MES interview questions with clear, architect-level answers: ISA-95, SAP integration, OEE, genealogy, EBR and more.">
+<meta property="og:url" content="https://learn-mes.github.io/mes-interview-questions.html">
+<meta property="og:image" content="https://learn-mes.github.io/icons/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="MES Architect: MES and ISA-95 interview prep">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/legal.css">
+<link rel="stylesheet" href="assets/questions.css">
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← MES Architect home</a>
+  <h1>MES Interview Questions and Answers</h1>
+  <p class="meta">21 questions · updated 11 December 2026</p>
+  <p class="lead">The questions that come up again and again in interviews for MES engineer,
+  consultant and architect roles, with the kind of answer interviewers are listening for.
+  Short enough to revise the night before.</p>
+  <p class="lead-cta">Want to practise answering out loud? <a href="index.html">Module 1 of MES Architect is free</a>, with no signup.</p>
+
+  <nav class="toc" aria-label="Questions on this page">
+    <ol>
+      <li><a href="#what-is-mes">What does an MES do that ERP doesn't?</a></li>
+      <li><a href="#isa95-level">Where does MES sit in ISA-95?</a></li>
+      <li><a href="#functions">What are the core MES functions?</a></li>
+      <li><a href="#genealogy">Genealogy vs traceability</a></li>
+      <li><a href="#ebr">What is an electronic batch record?</a></li>
+      <li><a href="#sap">How does MES integrate with SAP?</a></li>
+      <li><a href="#machines">How does MES get data from machines?</a></li>
+      <li><a href="#uns">What is a Unified Namespace?</a></li>
+      <li><a href="#cloud">Cloud or on-premise MES?</a></li>
+      <li><a href="#downtime">What happens when MES is down?</a></li>
+      <li><a href="#oee">How is OEE calculated?</a></li>
+      <li><a href="#teep">OEE vs TEEP</a></li>
+      <li><a href="#micro-stops">Why do micro-stops break OEE?</a></li>
+      <li><a href="#backflush">Backflush or actual consumption?</a></li>
+      <li><a href="#fpy">First pass yield</a></li>
+      <li><a href="#part11">What does 21 CFR Part 11 need from MES?</a></li>
+      <li><a href="#rbe">What is review by exception?</a></li>
+      <li><a href="#deviation">How does MES handle a deviation?</a></li>
+      <li><a href="#master-data">Who owns master data?</a></li>
+      <li><a href="#rollout">Rolling MES out to many plants</a></li>
+      <li><a href="#project">"Tell me about your MES project"</a></li>
+    </ol>
+  </nav>
+
+  <h2 class="group">MES basics</h2>
+
+  <section class="q" id="what-is-mes">
+    <h3>1. What is an MES, and what does it do that ERP doesn't?</h3>
+    <p>A Manufacturing Execution System manages and records what actually happens on the shop
+    floor while products are being made: which order runs on which equipment, which material
+    lots are used, who did each step, what the process values and quality results were, and
+    how much good product and scrap came out.</p>
+    <p>ERP plans the business in days and weeks: what to make, what to buy, what it costs.
+    MES executes in shifts, minutes and seconds, and enforces the rules of production as it
+    happens. ERP knows an order was confirmed; MES knows how it was made.</p>
+    <p class="tip"><strong>What they listen for:</strong> the time horizon (plan vs execute)
+    and a concrete example, such as MES blocking the wrong material lot at the scale.</p>
+  </section>
+
+  <section class="q" id="isa95-level">
+    <h3>2. Where does MES sit in the ISA-95 model?</h3>
+    <p>At Level 3, manufacturing operations management. Level 4 is business planning and
+    logistics (ERP). Levels 0 to 2 are the physical process and its control: sensors and
+    actuators, PLCs and DCS, SCADA and HMIs.</p>
+    <p>The interface that matters most in projects is between Level 4 and Level 3: orders and
+    master data go down, and confirmations, consumption and quality results come back up.
+    More on this in the <a href="isa-95-interview-questions.html">ISA-95 interview questions</a>.</p>
+  </section>
+
+  <section class="q" id="functions">
+    <h3>3. What are the core functions of an MES?</h3>
+    <p>ISA-95 Part 3 splits manufacturing operations into four areas: <strong>production,
+    quality, maintenance and inventory</strong>. In each one, the same eight activities appear:</p>
+    <ul>
+      <li>definition management (recipes, routings, work instructions)</li>
+      <li>resource management (people, equipment, material)</li>
+      <li>detailed scheduling</li>
+      <li>dispatching</li>
+      <li>execution management</li>
+      <li>data collection</li>
+      <li>tracking (including genealogy)</li>
+      <li>performance analysis (KPIs such as OEE)</li>
+    </ul>
+    <p class="tip"><strong>What they listen for:</strong> that you can name the activities
+    and say which ones your last project actually used.</p>
+  </section>
+
+  <section class="q" id="genealogy">
+    <h3>4. What is the difference between genealogy and traceability?</h3>
+    <p><strong>Genealogy</strong> is the parent-child record of materials: which lots or serial
+    numbers went into which product. <strong>Traceability</strong> is what you can do with it,
+    plus the event history: trace backwards (where did this come from?) and forwards (where did
+    this lot go?), along with the equipment, people, times and process values for each step.</p>
+    <p>In a recall, backward tracing finds the bad supplier lot; forward tracing finds every
+    product and customer it reached.</p>
+  </section>
+
+  <section class="q" id="ebr">
+    <h3>5. What is an electronic batch record (EBR)?</h3>
+    <p>The electronic version of the paper batch record in regulated industries such as pharma
+    and food. MES guides the operator through each step, checks entries against limits as they
+    are made, captures signatures at the time of the action, and links materials, equipment and
+    results to the batch. In medical devices the equivalent is the electronic device history
+    record (eDHR).</p>
+    <p>The payoff is fewer errors and faster batch release, because QA can review by exception
+    (see <a href="#rbe">question 17</a>).</p>
+  </section>
+
+  <h2 class="group">Architecture and integration</h2>
+
+  <section class="q" id="sap">
+    <h3>6. How does MES integrate with SAP or another ERP?</h3>
+    <p>Typical message flows:</p>
+    <ul>
+      <li><strong>Down from ERP:</strong> production or process orders, and master data
+        (materials, BOMs, routings or recipes).</li>
+      <li><strong>Up from MES:</strong> operation confirmations (yield, scrap, activity times),
+        goods movements (consumption and receipts), and quality results.</li>
+    </ul>
+    <p>Transport is usually through middleware (for example SAP Integration Suite or PI/PO,
+    or SAP MII) using IDocs, BAPIs/RFCs or REST/OData. ISA-95's B2MML gives a vendor-neutral
+    message structure.</p>
+    <p class="tip"><strong>What they listen for:</strong> failure handling. Messages must be
+    idempotent (safe to resend), failed ones go to an error queue someone actually watches, and
+    there is a daily reconciliation between MES and ERP stock.</p>
+  </section>
+
+  <section class="q" id="machines">
+    <h3>7. How does MES get data from machines?</h3>
+    <p>OPC UA is the standard answer for new equipment; older plants still have OPC DA, vendor
+    drivers and historians. MQTT is common for lightweight, event-based data. In practice an
+    edge gateway or connectivity layer sits between PLCs and MES, so each PLC is read once and
+    the data is buffered (store-and-forward) if the network drops.</p>
+    <p class="tip"><strong>What they listen for:</strong> not letting several systems poll the
+    same PLC, and a plan for network outages.</p>
+  </section>
+
+  <section class="q" id="uns">
+    <h3>8. What is a Unified Namespace (UNS)?</h3>
+    <p>An architecture pattern where every system publishes its current data and events to a
+    central broker (usually MQTT), in a topic tree organised like the ISA-95 equipment
+    hierarchy: <code>site/area/line/cell/...</code>. Any system that needs the data subscribes
+    to it, instead of building point-to-point interfaces.</p>
+    <p>It reduces integration spaghetti and suits analytics. It doesn't replace transactional
+    interfaces that need guaranteed, ordered delivery, such as goods movements to ERP.</p>
+  </section>
+
+  <section class="q" id="cloud">
+    <h3>9. Cloud MES or on-premise?</h3>
+    <p>Execution on the line needs low latency and must keep working if the internet link
+    fails, so line-level functions usually stay at the edge or in the plant. Cloud suits
+    multi-site reporting, analytics, AI and central master data. Most new designs are hybrid.</p>
+    <p>In regulated plants, add validation: who controls upgrades of a SaaS MES, and how
+    each release is qualified.</p>
+  </section>
+
+  <section class="q" id="downtime">
+    <h3>10. The line is running, but MES is down. What happens?</h3>
+    <ul>
+      <li>Machine data and counts are buffered at the edge and sent when MES comes back.</li>
+      <li>An agreed offline procedure says what may run without MES, and how it is recorded
+        (paper travellers or a local fallback client).</li>
+      <li>Afterwards, someone reconciles consumption, confirmations and quality results so
+        genealogy stays complete.</li>
+      <li>Some steps must wait, such as an e-signature or a batch release in a regulated plant.</li>
+      <li>High availability and keeping critical logic close to the line make it rare.</li>
+    </ul>
+    <p class="tip"><strong>What they listen for:</strong> that you've thought about the plant
+    at 3 am, not just the happy path.</p>
+  </section>
+
+  <h2 class="group">Operations and KPIs</h2>
+
+  <section class="q" id="oee">
+    <h3>11. How is OEE calculated?</h3>
+    <p>OEE = Availability × Performance × Quality.</p>
+    <ul>
+      <li><strong>Availability</strong> = run time ÷ planned production time</li>
+      <li><strong>Performance</strong> = (ideal cycle time × total count) ÷ run time</li>
+      <li><strong>Quality</strong> = good count ÷ total count</li>
+    </ul>
+    <p>Example: 90% availability, 95% performance and 99% quality give an OEE of about 84.6%.</p>
+  </section>
+
+  <section class="q" id="teep">
+    <h3>12. What is the difference between OEE and TEEP?</h3>
+    <p>OEE measures the equipment against the time it was planned to run. TEEP (total
+    effective equipment performance) measures it against all calendar time:
+    TEEP = OEE × utilisation, where utilisation = planned production time ÷ total time.</p>
+    <p>OEE tells you how well you run; TEEP tells you how much hidden capacity you have, for
+    example by adding a shift.</p>
+  </section>
+
+  <section class="q" id="micro-stops">
+    <h3>13. Why do micro-stops make OEE unreliable?</h3>
+    <p>Short stops of 10 to 30 seconds are rarely logged by operators, so they don't appear as
+    downtime. They still cost output, so they show up as lost performance, and nobody can see
+    why. Collect stops automatically from the machine, count stops under a threshold without
+    asking for a reason, and keep the reason-code list short so operators use it.</p>
+  </section>
+
+  <section class="q" id="backflush">
+    <h3>14. Should consumption be backflushed or recorded as actual?</h3>
+    <p>Backflush posts consumption automatically from the BOM at confirmation: fast, but stock
+    drifts when real usage differs. Actual consumption means scanning or weighing what was
+    used: accurate, but more work on the floor.</p>
+    <p>Backflush cheap, high-volume items; record actuals for anything that drives cost,
+    quality or traceability. In pharma, weigh-and-dispense is actual by default.</p>
+  </section>
+
+  <section class="q" id="fpy">
+    <h3>15. What is first pass yield?</h3>
+    <p>First pass yield (FPY) = units that pass a step the first time, without rework or scrap,
+    ÷ units that entered the step. Rolled throughput yield multiplies the FPY of every step: three
+    steps at 95% give about 86%, which shows how small losses add up across a line.</p>
+  </section>
+
+  <h2 class="group">Quality and regulated industries</h2>
+
+  <section class="q" id="part11">
+    <h3>16. What does 21 CFR Part 11 require from an MES?</h3>
+    <ul>
+      <li><strong>Audit trail:</strong> who changed what, when, and the old value; computer-generated,
+        time-stamped and not editable by users.</li>
+      <li><strong>Electronic signatures:</strong> linked to the record, showing the signer's name,
+        date and time, and the meaning (performed, verified, approved).</li>
+      <li><strong>Access control:</strong> unique user accounts, role-based rights, no shared logins.</li>
+      <li><strong>Validation:</strong> documented evidence that the system works as intended.</li>
+    </ul>
+    <p class="tip"><strong>Follow-up:</strong> "Who owns compliance?" The regulated company,
+    not the vendor. The vendor supplies features; the plant configures, validates and uses them.</p>
+  </section>
+
+  <section class="q" id="rbe">
+    <h3>17. What is review by exception?</h3>
+    <p>With an EBR, MES enforces limits, step order and signatures while the batch runs. QA then
+    reviews only the exceptions: deviations, out-of-limit values, overrides and comments,
+    instead of every entry. Batch release becomes much faster. It only holds up if you can show,
+    through validation and audit trails, that the system really enforced everything else.</p>
+  </section>
+
+  <section class="q" id="deviation">
+    <h3>18. How does MES handle a deviation or nonconformance?</h3>
+    <p>MES records the event against the order, step and lot, and can put the affected material
+    on hold so it can't move on. Quality then investigates (often in a QMS, with CAPA) and
+    decides: use as is, rework or scrap. Genealogy finds every other lot or product that might
+    be affected.</p>
+  </section>
+
+  <h2 class="group">Architect-level and scenario questions</h2>
+
+  <section class="q" id="master-data">
+    <h3>19. Who should own master data: ERP or MES?</h3>
+    <p>Each object should have exactly one owner. Usually ERP (or PLM) owns materials, BOMs and
+    routings; MES owns shop-floor detail such as equipment configuration, work instructions and
+    process parameters, unless a separate recipe or PLM system does. Use versions and effective
+    dates so a running order keeps the version it started with.</p>
+  </section>
+
+  <section class="q" id="rollout">
+    <h3>20. How would you roll MES out to 12 plants?</h3>
+    <p>With a global template: a common core (data model, equipment hierarchy, ERP interface,
+    KPIs) that is the same everywhere; local differences (language, regulations, equipment) as
+    configuration, not custom code; and a design authority that decides what may differ.</p>
+    <p>Pilot in a representative plant, then roll out in waves. The classic failure is a pilot
+    plant full of custom changes that becomes the template by accident.</p>
+  </section>
+
+  <section class="q" id="project">
+    <h3>21. "Tell me about an MES project you worked on."</h3>
+    <p>Structure it in four parts, about two minutes in total:</p>
+    <ol>
+      <li><strong>Context:</strong> industry, plant, the business problem.</li>
+      <li><strong>Architecture:</strong> what you connected (ERP, machines, quality, historian)
+        and how, at the level of a whiteboard sketch.</li>
+      <li><strong>Your part:</strong> what you decided or built, and one hard problem you solved.</li>
+      <li><strong>Result:</strong> a number if you have one (release time, OEE, scrap,
+        go-live date).</li>
+    </ol>
+  </section>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <h2 id="cta-title">Practise until the answers are yours</h2>
+    <p>MES Architect is 16 deep-dive modules on ISA-95, ISA-88, MES architecture and
+    integration, with mock interviews and an AI coach that interviews you back.
+    Module 1, a 30/90-day roadmap to an MES architect role, is free with no signup.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="index.html">Start Module 1 free</a>
+      <a class="btn btn-ghost" href="buy.html">See all 16 modules</a>
+    </div>
+  </aside>
+
+  <section class="more" aria-labelledby="more-title">
+    <h2 id="more-title">More interview questions</h2>
+    <ul>
+      <li><a href="isa-95-interview-questions.html">ISA-95 interview questions<span>Levels, activity model, equipment hierarchy, B2MML</span></a></li>
+      <li><a href="isa-88-interview-questions.html">ISA-88 interview questions<span>Batch models, recipes, phases, states</span></a></li>
+    </ul>
+  </section>
+
+  <nav class="legal-nav" aria-label="Site">
+    <a href="index.html">Home</a><a href="buy.html">Pricing</a><a href="mes-interview-questions.html" aria-current="page">MES questions</a><a href="isa-95-interview-questions.html">ISA-95 questions</a><a href="isa-88-interview-questions.html">ISA-88 questions</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a>
+  </nav>
+</main>
+</body>
+</html>
