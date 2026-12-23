@@ -1,0 +1,315 @@
+/* ══════════════════════════════════════════
+   DIAGRAMS — plant hierarchies and topic paths drawn as real HTML instead
+   of ASCII art (.xdiag, made from the module content), plus the hand-built
+   hierarchy trees (.htree-*). One colour per hierarchy level, the same
+   everywhere: Enterprise amber → Site cyan → Area green → Line violet →
+   Equipment orange → Category pink → Tag slate. So a level keeps its
+   colour in a tree, in a topic path and in the legend above it.
+   Loaded after module.css.
+   ══════════════════════════════════════════ */
+
+.xdiag, .htree-wrap {
+  --x0: var(--amber);
+  --x1: var(--cyan);
+  --x2: var(--green);
+  --x3: var(--purple);
+  --x4: #fb923c;
+  --x5: #f472b6;
+  --x6: #94a3b8;
+}
+.xt-node { --c: var(--x6); }
+[data-d="0"], [data-i="0"] { --c: var(--x0); }
+[data-d="1"], [data-i="1"] { --c: var(--x1); }
+[data-d="2"], [data-i="2"] { --c: var(--x2); }
+[data-d="3"], [data-i="3"] { --c: var(--x3); }
+[data-d="4"], [data-i="4"] { --c: var(--x4); }
+[data-d="5"], [data-i="5"] { --c: var(--x5); }
+[data-d="6"], [data-i="6"] { --c: var(--x6); }
+
+/* ── The panel ── */
+.xdiag {
+  position: relative;
+  margin: 20px 0;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(28,45,74,0.28) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(28,45,74,0.28) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(180deg, var(--surface2), var(--surface));
+  color: var(--text-dim);
+  overflow: hidden;
+}
+.xdiag::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--x0), var(--x1), var(--x2), var(--x3), var(--x4), var(--x5));
+  opacity: 0.85;
+}
+.xdiag > * + * { margin-top: 14px; }
+
+.xd-head {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.xd-head[data-tone="hl2"] { color: var(--cyan); }
+.xd-head[data-tone="hl3"] { color: var(--green); }
+.xd-head[data-tone="hl4"] { color: var(--purple); }
+.xd-head[data-tone="dim"] { color: var(--text-muted); }
+.xd-head + .xtree, .xd-head + .xpath, .xd-head + .xpath-legend { margin-top: 10px; }
+
+.xd-text { font-size: 13.5px; line-height: 1.65; color: var(--text-dim); }
+.xd-note { font-size: 12.5px; color: var(--text-muted); font-style: italic; }
+
+.xd-pre {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  background: rgba(6,11,20,0.55);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.xd-pre .hl { color: var(--amber); font-weight: 600; }
+.xd-pre .hl2 { color: var(--cyan); }
+.xd-pre .hl3 { color: var(--green); }
+.xd-pre .hl4 { color: var(--purple); }
+.xd-pre .dim { color: var(--text-muted); }
+
+/* ── Tree ── */
+.xtree ul { list-style: none; margin: 0; padding: 0; }
+.xtree ul ul { margin-left: 15px; padding-left: 0; }
+.xtree ul ul > li { position: relative; padding-left: 22px; border-left: 1.5px solid var(--border2); }
+.xtree ul ul > li:last-child { border-left-color: transparent; }
+/* the elbow from the parent's rail into this node */
+.xtree ul ul > li::before {
+  content: "";
+  position: absolute; left: -1.5px; top: 0;
+  width: 18px; height: 22px;
+  border-left: 1.5px solid var(--border2);
+  border-bottom: 1.5px solid var(--border2);
+  border-bottom-left-radius: 9px;
+}
+.xt-node {
+  position: relative;
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 4px 10px;
+  margin: 6px 0;
+  padding: 8px 12px 8px 14px;
+  background: var(--surface2);
+  background: color-mix(in srgb, var(--c) 8%, var(--surface2));
+  border: 1px solid var(--border2);
+  border-color: color-mix(in srgb, var(--c) 30%, var(--border2));
+  border-left: 3px solid var(--c);
+  border-radius: 8px;
+  max-width: 100%;
+  width: fit-content;
+  min-width: min(260px, 100%);
+}
+.xt-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.xt-role {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c);
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.xt-role.is-warn { color: var(--amber); border-color: var(--amber); background: var(--amber-dim); }
+.xt-note, .xt-extra {
+  flex-basis: 100%;
+  overflow-wrap: break-word;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.xt-extra { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+.xt-extra::before { content: "↳ "; color: var(--c); }
+/* tags at the bottom of a namespace: a lighter row, not a card */
+.xt-node.is-leaf {
+  min-width: 0;
+  padding: 3px 10px;
+  margin: 3px 0;
+  background: transparent;
+  border-color: transparent;
+  border-left-color: var(--c);
+  border-radius: 4px;
+}
+.xt-node.is-leaf .xt-name { font-weight: 600; font-size: 12.5px; }
+.xt-node.is-leaf .xt-note { flex-basis: auto; font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+.xtree ul ul > li:has(> .is-leaf)::before { height: 15px; }
+
+/* ── Topic paths ── */
+.xpath-legend {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.xpl {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 8px;
+  color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  border-radius: 999px;
+  background: rgba(6,11,20,0.4);
+}
+.xpl::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); box-shadow: 0 0 6px var(--c); }
+.xpl-sep, .xps-sep { color: var(--text-muted); opacity: 0.7; }
+
+.xpath {
+  padding: 10px 12px;
+  background: rgba(6,11,20,0.55);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.xpath + .xpath { margin-top: 8px; }
+.xp {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 5px 3px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: none; padding: 0; border: 0; border-radius: 0; color: inherit;
+}
+.xps {
+  padding: 2px 7px;
+  color: var(--text);
+  border-bottom: 2px solid var(--c);
+  border-radius: 4px 4px 2px 2px;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  overflow-wrap: anywhere;
+}
+.xps.is-wild {
+  color: var(--c);
+  font-weight: 700;
+  border: 1.5px dashed var(--c);
+  background: none;
+  min-width: 26px; text-align: center;
+}
+.xp-desc { margin-top: 6px; font-size: 12.5px; color: var(--text-dim); }
+
+/* ── Step flow ("ISA-95 Context: Enterprise → Site → …") ── */
+.xd-flow {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.xdf-label {
+  flex-basis: 100%;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.xd-flow[data-tone="hl2"] .xdf-label { color: var(--cyan); }
+.xdf-step {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--c) 40%, var(--border2));
+  border-left: 3px solid var(--c);
+  background: var(--surface2);
+  color: var(--text);
+  font-weight: 600;
+}
+.xdf-arrow { color: var(--text-muted); }
+
+/* ══ Hand-built hierarchy trees (.htree-*, Module 07) in the same language ══ */
+.htree-wrap {
+  position: relative;
+  padding: 22px 22px 16px;
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  background:
+    linear-gradient(rgba(28,45,74,0.28) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(28,45,74,0.28) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(180deg, var(--surface2), var(--surface));
+  overflow: hidden;
+}
+.htree-wrap::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--x0), var(--x1), var(--x2), var(--x3), var(--x4));
+  opacity: 0.85;
+}
+.htree-root-label { font-size: 10px; letter-spacing: 0.2em; color: var(--text-muted); margin-bottom: 14px; }
+.htree-node {
+  --c: var(--x6);
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 6px 0;
+  padding: 9px 12px 9px 14px;
+  background: var(--surface2);
+  background: color-mix(in srgb, var(--c) 8%, var(--surface2));
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--border2));
+  border-left: 3px solid var(--c);
+  border-radius: 8px;
+}
+.htree-node.lvl1 { --c: var(--x0); }
+.htree-node.lvl2 { --c: var(--x1); }
+.htree-node.lvl3 { --c: var(--x2); }
+.htree-node.lvl4 { --c: var(--x3); }
+.htree-node.lvl5 { --c: var(--x4); }
+.htree-node.lvl1, .htree-node.lvl2, .htree-node.lvl3, .htree-node.lvl4, .htree-node.lvl5 {
+  border-color: color-mix(in srgb, var(--c) 30%, var(--border2));
+  border-left: 3px solid var(--c);
+}
+.htree-node-label { font-size: 13px; }
+.htree-node-tag {
+  font-size: 10.5px;
+  color: var(--c);
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 999px;
+  background: rgba(6,11,20,0.45);
+}
+.htree-children {
+  position: relative;
+  margin-left: 15px;
+  padding-left: 22px;
+  border-left: 1.5px solid var(--border2);
+}
+.htree-children > .htree-node::before {
+  content: "";
+  position: absolute; left: -24px; top: 50%;
+  width: 21px;
+  border-top: 1.5px solid var(--border2);
+}
+
+/* ── Phones ── */
+@media (max-width: 600px) {
+  .xdiag, .htree-wrap { padding: 18px 12px 14px; border-radius: 10px; }
+  .xtree ul ul { margin-left: 5px; }
+  .xtree ul ul > li { padding-left: 11px; }
+  .xtree ul ul > li::before { width: 8px; }
+  .xt-node { min-width: 0; padding: 6px 9px 6px 10px; gap: 3px 8px; }
+  .xt-role { white-space: normal; letter-spacing: 0.08em; }
+  .xt-node.is-leaf { padding: 3px 8px; }
+  .xt-name { font-size: 12.5px; }
+  .xp { font-size: 11.5px; }
+  .xd-pre { font-size: 11px; padding: 10px; }
+  .htree-children { margin-left: 8px; padding-left: 14px; }
+  .htree-children > .htree-node::before { left: -16px; width: 13px; }
+  .htree-node-tag { margin-left: 0; }
+}
