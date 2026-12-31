@@ -1,0 +1,274 @@
+/* ══════════════════════════════════════════
+   MODULE PAGES — the header, lock screen and top bar in the same
+   control-panel language as Home (home.css): a big module number on a
+   panel plate, a status light (green free, cyan unlocked, amber locked),
+   hazard stripes on anything locked. Loaded after home.css.
+   Header markup comes from app.js decorateModuleHeader / renderModuleStatus.
+   ══════════════════════════════════════════ */
+
+/* ── Top bar: search and settings sit at the right, beside Prev/Next,
+   instead of floating in the middle. ── */
+.topbar-right-icons { margin-left: auto; }
+.topbar-controls { margin-left: 12px; }
+
+/* ── Module header ── */
+.section-header.sh-plate {
+  --state: var(--green);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 18px;
+  align-items: start;
+  position: relative;
+  border-bottom: 0;
+  padding-bottom: 22px;
+}
+.section-header.sh-plate[data-state="open"] { --state: var(--cyan); }
+.section-header.sh-plate[data-state="locked"] { --state: var(--amber); }
+.section-header.sh-plate::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, var(--amber) 0, rgba(245,158,11,0.35) 18%, var(--border) 45%, transparent 100%);
+}
+
+/* The tag's pieces become grid cells: number on the left, kind on top. */
+.sh-plate .section-tag { display: contents; }
+.sh-plate .sh-word, .sh-plate .sh-sep {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+.sh-plate .sh-num {
+  grid-column: 1; grid-row: 1 / span 3;
+  position: relative;
+  display: grid; place-items: center;
+  min-width: 84px; height: 84px;
+  padding: 0 10px;
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--amber);
+  text-shadow: 0 0 18px rgba(245,158,11,0.35);
+  background: linear-gradient(180deg, var(--surface2) 0%, var(--surface) 80%);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+}
+.sh-plate .sh-num::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: var(--state);
+}
+.sh-plate[data-state="locked"] .sh-num::before {
+  background: repeating-linear-gradient(135deg, var(--amber) 0 7px, transparent 7px 14px);
+}
+.sh-plate .sh-kind {
+  grid-column: 2; grid-row: 1;
+  align-self: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--amber);
+  text-transform: uppercase;
+  min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.sh-plate .sh-status {
+  grid-column: 3; grid-row: 1;
+  display: inline-flex; align-items: center; gap: 8px;
+  justify-self: end;
+  padding: 4px 10px;
+  border: 1px solid var(--border2);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sh-plate .sh-status:empty { display: none; }
+.sh-led {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--state);
+  box-shadow: 0 0 8px var(--state);
+}
+.sh-state { color: var(--state); font-weight: 700; }
+.sh-price { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
+.sh-price:empty { display: none; }
+.sh-price .price-was { color: var(--text-muted); margin-right: 3px; }
+.sh-price .price-now { color: var(--amber); font-weight: 700; }
+
+.sh-plate .section-title {
+  grid-column: 2 / -1; grid-row: 2;
+  margin: 6px 0 6px;
+  font-size: 30px;
+}
+.sh-plate .section-desc { grid-column: 2 / -1; grid-row: 3; line-height: 1.6; }
+/* Mindmap + translate: a tool row under the text. */
+.sh-plate .mindmap-open-btn,
+.sh-plate .translate-controls { grid-column: 2 / -1; justify-self: start; }
+.sh-plate .mindmap-open-btn { margin-top: 16px; }
+
+/* ── Lock screen: a panel plate with hazard stripes, the lock beside the
+   title, the pitch in plain (not italic) type. ── */
+.locked-gate {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  max-width: 600px;
+  margin: 8px 0 0;
+  padding: 26px 26px 24px;
+  text-align: left;
+  background: linear-gradient(180deg, var(--surface2) 0%, var(--surface) 55%);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+}
+.locked-gate::before {
+  content: "";
+  position: absolute; left: 0; right: 0; top: 0; height: 4px;
+  background: repeating-linear-gradient(135deg, var(--amber) 0 9px, transparent 9px 18px);
+}
+.locked-gate > * { grid-column: 1 / -1; }
+.locked-gate > .locked-icon {
+  grid-column: 1;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  margin: 0;
+  font-size: 22px;
+  border-radius: 11px;
+  background: var(--amber-dim);
+  border: 1px solid rgba(245,158,11,0.35);
+}
+.locked-gate > .locked-title {
+  grid-column: 2;
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.locked-gate > .locked-hook {
+  margin: 18px 0 18px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.locked-gate > .locked-buy-row { margin: 4px 0 18px; }
+.locked-gate:not(:has(.locked-hook)) > .locked-buy-row { margin-top: 18px; }
+.locked-gate .locked-buy-btn {
+  padding: 12px 22px;
+  border-radius: 9px;
+  font-size: 13.5px;
+  box-shadow: 0 8px 22px rgba(245,158,11,0.25);
+}
+.locked-gate .locked-price { margin-top: 10px; }
+.locked-gate .locked-buy-row .locked-buy-bundle { margin-top: 8px; }
+.locked-gate > .locked-preview-topics { margin-bottom: 0; border-radius: 10px; }
+.locked-gate > .locked-signin { text-align: left; }
+
+/* ── Tablet ── */
+@media (max-width: 1000px) {
+  .sh-plate .section-title { font-size: 26px; }
+}
+
+/* ── Phone: smaller plate, description and tools full width, a
+   full-width Buy button. ── */
+@media (max-width: 600px) {
+  .section-header.sh-plate { column-gap: 12px; padding-bottom: 16px; }
+  .sh-plate .sh-num { grid-row: 1 / span 2; min-width: 58px; height: 58px; font-size: 30px; border-radius: 11px; padding: 0 8px; }
+  .sh-plate .sh-kind { font-size: 10px; letter-spacing: 0.18em; }
+  .sh-plate .sh-status { padding: 3px 8px; gap: 6px; font-size: 10px; }
+  .sh-plate .section-title { font-size: 21px; margin: 4px 0 0; align-self: center; }
+  .sh-plate .section-desc { grid-column: 1 / -1; grid-row: 3; margin-top: 12px; }
+  .sh-plate .mindmap-open-btn,
+  .sh-plate .translate-controls { grid-column: 1 / -1; }
+  .sh-plate .mindmap-open-btn { margin-top: 12px; }
+
+  .locked-gate { padding: 22px 16px 18px; border-radius: 12px; }
+  .locked-gate > .locked-title { font-size: 15.5px; }
+  .locked-gate > .locked-hook { font-size: 13.5px; line-height: 1.65; margin: 14px 0; padding-left: 12px; }
+  .locked-gate .locked-buy-btn { display: block; width: 100%; text-align: center; }
+}
+
+/* Very narrow phones: the status pill drops under the kind. */
+@media (max-width: 360px) {
+  .sh-plate .sh-status { grid-column: 2 / -1; grid-row: 2; justify-self: start; margin-top: 4px; }
+  .sh-plate .section-title { grid-row: 3; grid-column: 1 / -1; margin-top: 10px; }
+  .sh-plate .section-desc { grid-row: 4; margin-top: 6px; }
+}
+
+/* The floating Ask AI button steps aside while a Buy button is on screen
+   (app.js watches .locked-buy-row), so it never sits on top of it. */
+#askAiFab { transition: transform 0.15s, opacity 0.2s ease; }
+body.fab-yield #askAiFab { opacity: 0; transform: translateY(20px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  #askAiFab { transition: none; }
+}
+
+/* ── The story that runs through all modules ──
+   Prose, so it is set for reading: larger, brighter, a short line length. */
+.story-part { margin: 4px 0 34px; }
+.story-part + .licensee-mark { margin-top: 0; }
+.story-scene, .story-intro {
+  background: linear-gradient(180deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border2); border-radius: 14px;
+  padding: 28px 32px 30px; margin: 0 0 22px;
+}
+.story-scene > p, .story-intro > p { max-width: 68ch; font-size: 16px; line-height: 1.75; color: var(--text); margin: 0 0 14px; }
+.story-kicker { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--amber); margin-bottom: 10px; }
+.section .story-title, .section .story-intro-title { margin: 0 0 16px; font-size: 26px; line-height: 1.25; color: var(--text); text-wrap: balance; }
+.section .story-intro-title { font-size: 31px; max-width: 22ch; }
+.story-intro > p.story-lead { font-size: 18px; }
+.story-rail { display: grid; grid-template-columns: repeat(18, 1fr); gap: 4px; max-width: 420px; margin: 0 0 22px; }
+.story-rail span { height: 4px; border-radius: 2px; background: var(--border2); }
+.story-rail span.on { background: var(--amber); }
+.story-scene > p.story-sofar { font-size: 14.5px; line-height: 1.65; color: var(--text-dim); border-bottom: 1px solid var(--border2); padding-bottom: 16px; margin-bottom: 18px; }
+.story-sofar b { color: var(--amber); font-weight: 600; }
+.story-learn { border-top: 1px solid var(--border2); margin-top: 22px; padding-top: 18px; }
+.story-learn-title { font-weight: 700; color: var(--cyan); margin-bottom: 8px; }
+.story-learn ul { margin: 0; padding-left: 20px; }
+.story-learn li { max-width: 68ch; margin: 7px 0; font-size: 15px; line-height: 1.6; color: var(--text-dim); }
+.story-cast { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 24px; margin: 4px 0 20px; }
+.story-cast b { display: block; color: var(--amber); font-size: 15px; }
+.story-cast span { font-size: 14px; line-height: 1.55; color: var(--text-dim); }
+.story-list { columns: 2; column-gap: 36px; margin: 0; padding-left: 28px; }
+.story-list li { break-inside: avoid; margin: 0 0 14px; font-size: 15px; color: var(--text-dim); }
+.story-list li > span { display: block; font-size: 14px; line-height: 1.5; margin-top: 3px; }
+.story-list .mod-ref { min-height: 24px; vertical-align: top; }
+.story-try { margin-top: 20px; border: 1px solid var(--border2); border-radius: 10px; background: var(--surface); max-width: 72ch; }
+.story-try summary { cursor: pointer; padding: 14px 18px; font-weight: 600; line-height: 1.5; color: var(--cyan); }
+.story-try summary:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 10px; }
+.story-try > div { padding: 0 18px 8px; }
+.story-try p { font-size: 15px; line-height: 1.65; color: var(--text-dim); }
+.story-next {
+  display: block; margin-top: 22px; padding: 14px 20px; text-align: left; cursor: pointer;
+  font: inherit; font-size: 17px; font-weight: 700; color: var(--text);
+  background: var(--surface); border: 1px solid var(--amber); border-radius: 10px;
+}
+.story-next span { display: block; font-size: 13px; font-weight: 500; color: var(--amber); margin-bottom: 3px; }
+.story-next:hover { background: var(--surface2); }
+.story-next:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .story-scene, .story-intro { padding: 20px 16px 22px; }
+  .story-cast { grid-template-columns: 1fr; gap: 12px; }
+  .story-list { columns: 1; }
+  .section .story-title { font-size: 22px; }
+  .section .story-intro-title { font-size: 25px; }
+  .story-next { width: 100%; }
+}
+
+/* Links from one module to another (the MOM module leans on the rest). */
+.mod-ref {
+  display: inline; padding: 0; border: 0; background: none; font: inherit; font-weight: 600;
+  color: var(--cyan); text-align: left; cursor: pointer;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+}
+.mod-ref:hover { text-decoration-thickness: 2px; }
+.mod-ref:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 3px; }
+.mom-links ul { margin: 6px 0 0; padding-left: 18px; }
+.mom-links li { margin: 6px 0; }
